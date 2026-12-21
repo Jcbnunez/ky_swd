@@ -260,6 +260,7 @@ initialize() {
 		
 		muts = unique(sim.mutations);
 		fileID = paste0(basename,".txt"); 	
+		cycle_rows = c(); // rows for THIS cycle only (avoids re-writing earlier cycles)
 	
 	 for(m in muts){
         pos  = m.position;
@@ -280,10 +281,11 @@ initialize() {
             Np0
         ), sep = ",");
         
-        freq_data = c(freq_data, row_str); // store in memory
+        cycle_rows = c(cycle_rows, row_str); // store in memory
     }	
     
-    writeFile(fileID, paste(freq_data, sep = "\n"), append=T);
+    if (size(cycle_rows) > 0)
+        writeFile(fileID, paste(cycle_rows, sep = "\n"), append=T);
 	
 		
 	//=============//

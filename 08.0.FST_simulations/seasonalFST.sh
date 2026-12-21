@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 # Specify a partition
 #SBATCH --account=pi-jcnunez
