@@ -36,7 +36,7 @@ All scripts expect to be run from this folder, where `VA_KY_pairs.txt` is.
 ## Constants
 
 - Mutation rate μ = 2.8 × 10⁻⁹ per site per generation (Keightley *et al.* 2014)
-- 15 generations per year in the Python scripts; Script 4 uses 16
+- 15 generations per year in the Python scripts.
 
 ## Requirements
 

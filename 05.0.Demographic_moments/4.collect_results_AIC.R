@@ -98,7 +98,7 @@ bets_model  %>%
   ) %>%
   mutate(NeKY = nu1*Nref2,
          NeVA = nu2*Nref2,
-         DivYears = divT2/16) ->
+         DivYears = divT2/15) ->
   updated_Estimates
 
 
