@@ -65,7 +65,7 @@ flowchart LR
 
 ### Phenotypes and environment
 8. [Weather and cold tolerance](https://github.com/Jcbnunez/ky_swd/tree/main/04.0.Weather_Regressions): NASA POWER weather before each collection, related to CT<sub>min</sub> with mixed models and permutations
-9. [Rate of phenotypic change](https://github.com/Jcbnunez/ky_swd/tree/main/12.0.Haldane_Analysis): within-season CT<sub>min</sub> change in haldanes under 14–16 generations per year (also the demo dataset; see below)
+9. [Rate of phenotypic change](https://github.com/Jcbnunez/ky_swd/tree/main/12.0.Haldane_Analysis): within-season CT<sub>min</sub> change in haldanes under 14–16 generations per year
 
 ### Genomic signals of adaptation
 10. [Seasonal and thermal genome scans](https://github.com/Jcbnunez/ky_swd/tree/main/06.0.BayPass_analyses): BayPass C2, XtX and environment/trait Bayes factors; seasonal outlier windows; allele-frequency trajectories (Figure 3)
@@ -99,7 +99,7 @@ The processed data objects are on Zenodo at [https://doi.org/10.5281/zenodo.1852
 | `Other3.parsed_go_named.SWD.funcassione.txt` | 716.4 kB | Gene-to-GO-term table for *D. suzukii* used by GOwinda | `07.0` | `07.0` |
 
 ### Small input files in this repository
-- `12.0.Haldane_Analysis/Mean_CT_SD_CT_haldane.txt`: CT<sub>min</sub> summary statistics per collection (the demo dataset)
+- `12.0.Haldane_Analysis/Mean_CT_SD_CT_haldane.txt`: CT<sub>min</sub> summary statistics per collection
 - `05.0.Demographic_moments/VA_KY_pairs.txt`: the Kentucky–Virginia sample pairs for the moments runs
 - Other metadata (sample tables, phenotype files) are described in each folder's README.
 
@@ -211,7 +211,7 @@ conda activate ky_swd
 ## System requirements
 - **Operating systems:** tested on Linux (University of Vermont VACC high-performance computing cluster) and macOS.
 - **Software:** R 4.5.1 with Bioconductor 3.22, plus the command-line and Python tools listed above, with the versions used in this study. A complete list of R package versions is written by `install_R_packages.R` (`R_package_versions.txt`).
-- **Hardware:** read processing, mapping, variant calling, BayPass, demographic inference and RNA-seq mapping (folders `00`, `01.0`–`01.2`, `05.0`, `06.0` and `10.0`) were run on a Linux high-performance computing cluster with the SLURM scheduler; these steps need substantial memory (up to 80 GB per job) and storage for raw sequencing data. All other analyses, including the demo, run on a standard desktop or laptop computer; no non-standard hardware is required for them.
+- **Hardware:** read processing, mapping, variant calling, BayPass, demographic inference and RNA-seq mapping (folders `00`, `01.0`–`01.2`, `05.0`, `06.0` and `10.0`) were run on a Linux high-performance computing cluster with the SLURM scheduler; these steps need substantial memory (up to 80 GB per job) and storage for raw sequencing data. All other analyses run on a standard desktop or laptop computer; no non-standard hardware is required for them.
 
 ## Installation
 1. Clone the repository: `git clone https://github.com/Jcbnunez/ky_swd.git`
@@ -219,21 +219,6 @@ conda activate ky_swd
 3. Install the command-line and Python tools: `conda env create -f environment.yml`. CLARK, BayPass and GOwinda are installed separately from the linked sites.
 
 **Typical install time** on a standard desktop computer: about 20–30 minutes for the R packages and 10–20 minutes for the conda environment.
-
-## Demo
-The haldane analysis (`12.0.Haldane_Analysis`) runs on a small dataset included in the repository (`Mean_CT_SD_CT_haldane.txt`; CT<sub>min</sub> means, SDs and sample sizes for 19 Kentucky collections) and needs only R:
-
-```bash
-cd 12.0.Haldane_Analysis
-Rscript 1.Run_haldane_analysis.R
-```
-
-**Expected output:**
-- `haldanes_within_14_15_16.txt`: haldanes for the 11 within-season intervals, under 14, 15 and 16 generations per year
-- `haldane_within_14_15_16.pdf`: the figure (Fig. S3)
-- Printed to the console: mean |h| of 0.26, 0.24 and 0.23 (14, 15 and 16 generations per year); Fisher's combined test of change versus sampling error, χ²<sub>22</sub> = 81.5, P = 9.2 × 10⁻⁹; Kruskal–Wallis test of generation-time assumption, P = 0.62
-
-**Expected run time:** under 1 minute on a standard desktop computer.
 
 ## Instructions for use and reproduction
 - **Running the analyses on your data:** each folder has its own README describing what its scripts do, their inputs and outputs, the order in which to run them, and the paths to edit. Most scripts have hard-coded paths at the top; change these to your own data and output locations.
