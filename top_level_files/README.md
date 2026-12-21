@@ -1,0 +1,140 @@
+# CODE REPO: Adaptive tracking contributes to the invasion success of a global pest insect
+
+This repository holds the code for the analyses of seasonal adaptation in Kentucky populations of the spotted-wing drosophila (*Drosophila suzukii*), sampled with Pool-Seq from 2020 to 2023, and of its links to cold tolerance, gene expression and the species' worldwide invasion. Each folder has its own README describing its scripts, inputs and outputs.
+
+## Data Generation Pipeline
+
+0. [Read preparation and contamination check](https://github.com/Jcbnunez/ky_swd/tree/main/00.Prepare_data): merge sequencing runs, screen reads for contamination (CLARK) and trim (fastp)
+1. [Mapping Pipeline](https://github.com/Jcbnunez/ky_swd/tree/main/01.0.Mapping_Pipeline): map reads to the *IsoJap1* assembly (bwa-mem2) and remove duplicates
+2. [Mapping QC](https://github.com/Jcbnunez/ky_swd/tree/main/01.1.Qualimap): mapping quality reports (Qualimap)
+3. [Genomic Data Processing & BayPass](https://github.com/Jcbnunez/ky_swd/tree/main/01.2.Generate_Genomic_Data_BayPass): SNP calling, Pool-Seq data objects and BayPass input/runs
+
+## Analysis Pipeline
+
+### Population structure and demography
+4. [Population structure](https://github.com/Jcbnunez/ky_swd/tree/main/02.0.PCA_and_map): PCAs (worldwide, North America, Kentucky) and sampling maps
+5. [Spatio-temporal F<sub>ST</sub> and overwintering](https://github.com/Jcbnunez/ky_swd/tree/main/03.0.Overwintering_Analysis): genetic differentiation within and across seasons, between sites, and with distance
+6. [Demographic inference](https://github.com/Jcbnunez/ky_swd/tree/main/05.0.Demographic_moments): Kentucky–Virginia divergence, population sizes and migration (moments)
+7. [F<sub>ST</sub> sensitivity simulations](https://github.com/Jcbnunez/ky_swd/tree/main/08.0.FST_simulations): SLiM simulations of how the strength of the winter bottleneck shapes seasonal and yearly F<sub>ST</sub>
+
+### Phenotypes and environment
+8. [Weather and cold tolerance](https://github.com/Jcbnunez/ky_swd/tree/main/04.0.Weather_Regressions): NASA POWER weather before each collection, related to CT<sub>min</sub> with mixed models and permutations
+9. [Rate of phenotypic change](https://github.com/Jcbnunez/ky_swd/tree/main/12.0.Haldane_Analysis): CT<sub>min</sub> change in haldanes, within vs across growing seasons
+
+### Genomic signals of adaptation
+10. [Seasonal and thermal genome scans](https://github.com/Jcbnunez/ky_swd/tree/main/06.0.BayPass_analyses): BayPass C2, XtX and environment/trait Bayes factors; seasonal outlier windows; allele-frequency trajectories (Figure 3)
+11. [Chromosome-level enrichment](https://github.com/Jcbnunez/ky_swd/tree/main/11.0.Enrichement_of_BayPass_Genomewide): thermal outliers within seasonal regions, by chromosome
+12. [GO enrichment of outliers](https://github.com/Jcbnunez/ky_swd/tree/main/07.0.GOWINDA): GOwinda enrichment of seasonal and thermal outlier SNPs
+13. [Gene expression (RNA-seq, LX28)](https://github.com/Jcbnunez/ky_swd/tree/main/10.0.RNAseq_coldtolerance_Triple_Coloc): cold-exposure differential expression, GO enrichment, and overlap with seasonal outliers
+
+### Adaptation and invasion
+14. [Seasonality–invasion co-localization](https://github.com/Jcbnunez/ky_swd/tree/main/09.0.Colocalization_w_Camus_et_al_2024): overlap of Kentucky seasonal and thermal signals with the worldwide invasion scans of Camus *et al.* 2024 (Figure 4)
+
+## Software
+
+### R environment
+All R analyses use **R 4.5.x** with **Bioconductor 3.22**. To install every R package used in this repository and record their versions, run this from the repository root:
+
+```bash
+Rscript install_R_packages.R
+```
+
+This writes `R_package_versions.txt`. The full script ([`install_R_packages.R`](install_R_packages.R)) is shown below:
+
+<details>
+<summary>Show the R install script</summary>
+
+```r
+### ky_swd: install and record the R environment
+### Tested target: R 4.5.x with Bioconductor 3.22
+
+## ---- packages used across the repository ----
+cran_pkgs <- c(
+  # data handling and plotting
+  "data.table", "tidyverse", "magrittr", "reshape2", "lubridate", "foreach",
+  "patchwork", "viridis", "ggrepel", "ggbeeswarm", "gmodels", "psych",
+  # maps and distances
+  "rnaturalearth", "rnaturalearthdata", "sf", "geosphere",
+  # population genomics
+  "poolfstat", "FactoMineR", "factoextra",
+  # phenotypes, weather and statistics
+  "lme4", "lmerTest", "car", "emmeans", "nlme", "tseries", "nasapower",
+  # installers and environment
+  "remotes", "renv", "BiocManager"
+)
+bioc_pkgs   <- c("SeqArray", "DESeq2", "topGO", "GO.db")
+github_pkgs <- c(genomalicious = "j-a-thia/genomalicious")
+
+## ---- install anything missing ----
+installed <- rownames(installed.packages())
+
+new_cran <- setdiff(cran_pkgs, installed)
+if (length(new_cran)) install.packages(new_cran)
+
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+new_bioc <- setdiff(bioc_pkgs, installed)
+if (length(new_bioc)) BiocManager::install(new_bioc, update = FALSE, ask = FALSE)
+
+for (p in names(github_pkgs)) {
+  if (!p %in% rownames(installed.packages())) remotes::install_github(github_pkgs[[p]])
+}
+
+## ---- record versions ----
+pkgs <- c(cran_pkgs, bioc_pkgs, names(github_pkgs))
+
+data.frame(
+  package = pkgs,
+  version = sapply(pkgs, function(p)
+    tryCatch(as.character(packageVersion(p)), error = function(e) "not installed"))
+) -> pkg_versions
+
+cat(R.version.string, "\n")
+cat("Bioconductor", as.character(BiocManager::version()), "\n")
+print(pkg_versions, row.names = FALSE)
+
+write.table(pkg_versions, file = "R_package_versions.txt",
+            quote = FALSE, sep = "\t", row.names = FALSE)
+
+## ---- lock the environment (optional; writes renv.lock) ----
+# renv::init(bare = TRUE)
+# renv::snapshot(packages = pkgs)
+```
+</details>
+
+### Command-line and Python tools
+Most of these tools can be installed from conda with [`environment.yml`](environment.yml):
+
+```bash
+conda env create -f environment.yml
+conda activate ky_swd
+```
+
+| Step | Software | Version | Used in |
+|:--|:--|:--|:--|
+| Read curation | fastp | 0.23.4 | `00` |
+| Read curation | [CLARK](http://clark.cs.ucr.edu/) † | 1.3.0.0 | `00` |
+| Mapping | BWA-MEM2 | 2.2.1 | `01.0` |
+| BAM processing | SAMtools | 1.19 (RNA-seq: 1.19.2) | `01.0`, `10.0` |
+| Mapping QC | Qualimap | 2.2.1 (RNA-seq: 2.3) | `01.1`, `10.0` |
+| Coverage | mosdepth | 0.3.6 | `01.2` |
+| Variant calling | FreeBayes | 1.3.10 | `01.2` |
+| VCF handling | BCFtools | 1.19 | `01.2` |
+| Variant annotation | SnpEff | 5.4 | `01.2` |
+| Motif comparison | Tomtom (MEME Suite) | 5.5.9 | `06.0` |
+| Genome scans | [BayPass](https://forgemia.inra.fr/mathieu.gautier/baypass_public) † | 3.0 (incl. `baypass_utils.R`) | `01.2`, `06.0`, `09.0`, `10.0`, `11.0` |
+| GO enrichment (SNPs) | [GOwinda](https://sourceforge.net/projects/gowinda/) † | 1.12 | `07.0` |
+| Demographic inference | moments | 1.6.1 | `05.0` |
+| Demographic inference | dadi | 2.x | `05.0` |
+| Forward simulations | SLiM | 4.3 | `08.0` |
+| Coalescent simulations | msprime | 1.4.5 | `08.0` |
+| RNA-seq QC | FastQC / MultiQC | 0.12.1 / 1.15 | `10.0` |
+| RNA-seq trimming | Trimmomatic | 0.39 | `10.0` |
+| RNA-seq mapping | HISAT2 | 2.2.1 | `10.0` |
+| Gene counts | featureCounts (Subread) | 2.0.8 | `10.0` |
+
+† Not available through conda; install from the linked site.
+
+## Notes
+- **Running the scripts:** most of them were written for the UVM VACC cluster (SLURM), and paths are hard-coded at the top of each one. Edit them to match your system.
+- **Shared reference files:** the *IsoJap1* genome (NCBI GCF_043229965.1), the VEP annotation and the BayPass results are used across folders, as described in each folder's README.
+- **Older code:** [`deprecated/`](https://github.com/Jcbnunez/ky_swd/tree/main/deprecated) holds earlier versions of the scripts that were not used for the final results.
