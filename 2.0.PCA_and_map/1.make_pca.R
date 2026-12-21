@@ -7,6 +7,7 @@ library(data.table)
 library(foreach)
 library(tidyverse)
 library(magrittr)
+library(reshape2)
 library(vroom)
 library(poolfstat)
 library(rnaturalearth)
@@ -19,9 +20,12 @@ setDT(samps)
 samps$year = year(as.Date(samps$Collection_date, format = "%Y-%m-%d"))
 
 
-### open GDS
+### open pooldata object
 geno_auto = readRDS("/netfiles/nunezlab/D_suzukii_resources/Datasets/KY_2020_2023/2024_Joaquin_KY/auto.pooldata.new.rds")
 
+#########################################
+### 1. Worldwide random-allele PCA
+#########################################
 subset <- pooldata.subset(
   geno_auto,
   min.cov.per.pool = -1,
@@ -42,24 +46,25 @@ pc_loadings %>%
     y=V2,
     fill=continent
   )) + geom_point(size = 4, shape = 21) +
-  theme_bw()->
-  PCA_plot
-ggsave(PCA_plot, file = "PCA12.dim.png", w = 5, h =4)
+  theme_classic() -> PCA_world_12
+ggsave(PCA_world_12, file = "PCA_world_12.pdf", w = 5, h =4)
 
 world <- ne_countries(scale = "medium", returnclass = "sf")
-class(world)
 
 ggplot(data = world) +
   geom_sf(fill= "antiquewhite") +
-  coord_sf(xlim = c(-135.15, 160.99), ylim = c(-55.00, 69.00), expand = FALSE) + 
-  theme(panel.grid.major = element_line(color = gray(.5), linetype = "dashed", size = 0.2), 
-        panel.background = element_rect(fill = "aliceblue")) +
-  geom_point(data = pc_loadings, 
+  coord_sf(xlim = c(-135.15, 160.99), ylim = c(-55.00, 69.00), expand = FALSE) +
+  geom_point(data = pc_loadings,
              aes(x=long, y = lat, fill = V1), size = 2.2, shape = 21) +
-  scale_fill_gradient2()-> SAMP.PC1.map
-ggsave(SAMP.PC1.map, file = "SAMP.PC1.map.png", h = 4, w = 6)
+  scale_fill_gradient2() +
+  theme_classic() +
+  theme(panel.grid.major = element_line(color = gray(.5), linetype = "dashed", linewidth = 0.2),
+        panel.background = element_rect(fill = "aliceblue")) -> SAMP_PC1_map
+ggsave(SAMP_PC1_map, file = "SAMP_PC1_map.pdf", h = 4, w = 6)
 
-###
+#########################################
+### 2. North America random-allele PCA (KY11 and KY20 excluded)
+#########################################
 samps %>%
   filter(continent == "North_America") %>%
   filter(sampleId_orig != "KY20") %>%
@@ -67,8 +72,6 @@ samps %>%
   .$sampleId_orig -> NAM_samps
 
 NAME_ids = which(geno_auto@poolnames %in% NAM_samps)
-
-pool.index = NAME_ids
 
 subset_NAme <- pooldata.subset(
   geno_auto,
@@ -84,53 +87,27 @@ pca_result_NAme$pop.loadings %>% as.data.frame() %>%
   mutate(sampleId_orig=row.names(.)) %>%
   left_join(samps)-> pc_loadings_NAme
 
-###
 pc_loadings_NAme %>%
   ggplot(aes(
     x=V1,
     y=V2,
     fill=province
   )) + geom_point(size = 4, shape = 21) +
-  theme_bw()->
-  PCA_plot_name
-ggsave(PCA_plot_name, file = "PCA_plot_name.png", w = 5, h =4)
+  theme_classic() -> PCA_NAme_12
+ggsave(PCA_NAme_12, file = "PCA_NAme_12.pdf", w = 5, h =4)
 
-samps %>%
-  filter(continent == "North_America") %>%
-  filter(sampleId_orig != "KY20") %>%
-  filter(sampleId_orig != "KY11") %>%
-  .$sampleId_orig -> NAM_samps
-
-NAME_ids = which(geno_auto@poolnames %in% NAM_samps)
-
-pool.index = NAME_ids
-
-subset_NAme <- pooldata.subset(
-  geno_auto,
-  pool.index = NAME_ids,
-  min.cov.per.pool = -1,
-  max.cov.per.pool = 1e+06,
-  min.maf = 0.05,
-  verbose = TRUE
-)
-pca_result_NAme <- randomallele.pca(subset_NAme, scale = TRUE)
-
-pca_result_NAme$pop.loadings %>% as.data.frame() %>%
-  mutate(sampleId_orig=row.names(.)) %>%
-  left_join(samps)-> pc_loadings_NAme
-
-###
 pc_loadings_NAme %>%
   ggplot(aes(
     x=V3,
     y=V4,
     fill=province
   )) + geom_point(size = 4, shape = 21) +
-  theme_bw()->
-  PCA_plot_name23
-ggsave(PCA_plot_name23, file = "PCA23_plot_name.png", w = 5, h =4)
+  theme_classic() -> PCA_NAme_34
+ggsave(PCA_NAme_34, file = "PCA_NAme_34.pdf", w = 5, h =4)
 
-###
+#########################################
+### 3. Kentucky random-allele PCA (KY11 and KY20 excluded)
+#########################################
 samps %>%
   filter(province == "Kentucky") %>%
   filter(sampleId_orig != "KY20") %>%
@@ -158,22 +135,20 @@ pc_loadings_KY %>%
     x=year,
     y=V6,
     color = city
-  )) + geom_smooth(method = "lm", se = F) + 
-  geom_point(size = 4, shape = 21) + 
-  theme_bw()->
-  KY_PCA_year
-ggsave(KY_PCA_year, file = "KY_PCA_year.png", w = 5, h =4)
+  )) + geom_smooth(method = "lm", se = F) +
+  geom_point(size = 4, shape = 21) +
+  theme_classic() -> KY_PC6_year
+ggsave(KY_PC6_year, file = "KY_PC6_year.pdf", w = 5, h =4)
 
 pc_loadings_KY %>%
   ggplot(aes(
     x=year,
     y=V7,
     color = city
-  )) + geom_smooth(method = "lm", se = F) + 
-  geom_point(size = 4, shape = 21) + 
-  theme_bw()->
-  KY_PCA_year
-ggsave(KY_PCA_year, file = "KY_PCA_year.png", w = 5, h =4)
+  )) + geom_smooth(method = "lm", se = F) +
+  geom_point(size = 4, shape = 21) +
+  theme_classic() -> KY_PC7_year
+ggsave(KY_PC7_year, file = "KY_PC7_year.pdf", w = 5, h =4)
 
 
 cor.test(~V5+year, data = pc_loadings_KY)
@@ -181,9 +156,9 @@ cor.test(~V6+year, data = pc_loadings_KY)
 cor.test(~V7+year, data = pc_loadings_KY)
 
 
-
-
-####
+#########################################
+### 4. Allele-frequency PCA from the GDS (FactoMineR)
+#########################################
 genofile <- seqOpen("/netfiles/nunezlab/D_suzukii_resources/vcfs_gds/SWD_KY.PoolSeq.PoolSNP.001.5.ORCC.gds", allow.duplicate=T)
 
 #####
@@ -196,62 +171,62 @@ snps.dt <- data.table(chr=seqGetData(genofile, "chromosome"),
                       missing=seqMissing(genofile, verbose = T))
 
 snps.dt <- snps.dt[nAlleles==2][missing == 0][chr %in% c("2L","2R","3")]
-snps.dt %<>% mutate(SNP_id = paste(chr, pos, sep = "_")) 
+snps.dt %<>% mutate(SNP_id = paste(chr, pos, sep = "_"))
 snps.dt %>% dim
 
 
 #####
 seqResetFilter(genofile)
-seqSetFilter(genofile, 
+seqSetFilter(genofile,
 variant.id=snps.dt$variant.id)
 
 ad <- seqGetData(genofile, "annotation/format/AD")$data
 dp <- seqGetData(genofile, "annotation/format/DP")
 
-dp[,which(colMeans(dp) > 45)] -> dp.f
-ad[,which(colMeans(dp) > 45)] -> ad.f
+### AD has two columns per biallelic SNP (ref, alt); DP has one.
+### Keep the alt counts so AD and DP columns line up SNP by SNP.
+stopifnot(ncol(ad) == 2*ncol(dp))
+ad.alt <- ad[, seq(2, ncol(ad), by = 2)]
+
+### depth filter (mean depth > 45), applied identically to both matrices
+keep <- which(colMeans(dp) > 45)
+dp.f <- dp[, keep]
+ad.f <- ad.alt[, keep]
 
 sampleids <- seqGetData(genofile, "sample.id")
-### create the data object
+### create the data object (alt allele frequencies)
 dat = ad.f/dp.f
 dim(dat)
 
 dat[,which(colMeans(dat) > 0.1)] -> dat.maf
 dim(dat.maf)
 
-
-#colnames(dat) <- paste(seqGetData(genofile, "chromosome"), seqGetData(genofile, "position") , 
-#                       sep="_")
-rownames(dat.maf) <- seqGetData(genofile, "sample.id")
+rownames(dat.maf) <- sampleids
 
 samps %>%
   filter(fly_type == "wild") %>%
   .$SequencingId -> samps.select
 
 ### PCA
-dat.maf %>% 
+dat.maf %>%
   as.data.frame() %>%
-  filter(rownames(.) %in% samps.select) %>% 
+  filter(rownames(.) %in% samps.select) %>%
   PCA(graph = F, ncp = 20) ->
   pca.object
 
 #### Plot
 
 pca.object$ind$coord %>%
-  as.data.frame() %>% 
+  as.data.frame() %>%
   mutate(SequencingId = rownames(.)) %>%
   left_join(samps) ->
   pca.meta.dim
 
-cor.test(pca.meta.dim$Dim.1, pca.meta.dim$year)
-cor.test(pca.meta.dim$Dim.2, pca.meta.dim$year)
-cor.test(pca.meta.dim$Dim.3, pca.meta.dim$year)
-cor.test(pca.meta.dim$Dim.4, pca.meta.dim$year)
-cor.test(pca.meta.dim$Dim.5, pca.meta.dim$year)
-cor.test(pca.meta.dim$Dim.6, pca.meta.dim$year)
-cor.test(pca.meta.dim$Dim.7, pca.meta.dim$year)
-cor.test(pca.meta.dim$Dim.8, pca.meta.dim$year)
-cor.test(pca.meta.dim$Dim.9, pca.meta.dim$year)
+### correlation of each dimension with collection year
+for(i in 1:9){
+  print(paste0("Dim.", i))
+  print(cor.test(pca.meta.dim[[paste0("Dim.", i)]], pca.meta.dim$year))
+}
 
 anova(lm(Dim.8 ~ fruit_type, data = pca.meta.dim))
 anova(lm(Dim.9 ~ fruit_type, data = pca.meta.dim))
@@ -261,31 +236,28 @@ pca.meta.dim %>%
   ggplot(aes(
     x=Dim.7,
     y=Dim.6,
-    #shape = as.character(year),
     color = as.character(year)
   )) +
   geom_point(size = 3) +
-  theme_bw() ->
-  PCA12.dim
+  theme_classic() -> PCA_AF_dim67_year
 
-ggsave(PCA12.dim, file = "PCA12.dim.pdf", w = 5, h =4)
+ggsave(PCA_AF_dim67_year, file = "PCA_AF_dim67_year.pdf", w = 5, h =4)
 
 
 pca.meta.dim %>%
   dplyr::select(Dim.6, Dim.7, year) %>%
-  melt(id="year") %>%
+  reshape2::melt(id="year") %>%
   ggplot(aes(
     x=year,
     y=value,
-    #shape = as.character(year),
     color = as.character(variable)
   )) +
   geom_point(size = 3) +
-  geom_smooth(method = "lm") + 
-  theme_bw() + facet_wrap(~variable) ->
-  PCA12.dim.linear
+  geom_smooth(method = "lm") +
+  facet_wrap(~variable) +
+  theme_classic() -> PCA_AF_dim67_linear
 
-ggsave(PCA12.dim.linear, file = "PCA12.dim.linear.pdf", 
+ggsave(PCA_AF_dim67_linear, file = "PCA_AF_dim67_linear.pdf",
        w = 7, h =3.5)
 
 
@@ -293,11 +265,11 @@ pca.meta.dim %>%
   ggplot(aes(
     x=Dim.12,
     y=Dim.9,
-    #shape = as.character(year),
     color = as.character(fruit_type)
   )) +
   geom_point(size = 3) +
-  theme_bw() ->
-  PCA89.dim
+  theme_classic() -> PCA_AF_dim9_12_fruit
 
-ggsave(PCA89.dim, file = "PCA89.dim.pdf", w = 5, h =4)
+ggsave(PCA_AF_dim9_12_fruit, file = "PCA_AF_dim9_12_fruit.pdf", w = 5, h =4)
+
+seqClose(genofile)
