@@ -723,11 +723,7 @@ With $\xi=1$, 0 significant windows are identified with the following characteri
        Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
                                                     
 
-    Top ten windows
-
-| chr | beg | end | size | nsnps | Lindley score peak value | BF (dB) peak pos | BF (dB) peak value |
-|-----|-----|-----|------|-------|--------------------------|------------------|--------------------|
-
+    No windows indentified!
 
 # 4 References
 
