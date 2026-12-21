@@ -52,8 +52,10 @@ calc_stat <- function(variable, window, sample, statistic) {
   #cat("testing2", "\n")
   # Create a Date column in weather.data from YEAR, MO, DY (assuming they are numeric)
   
-  # Filter weather.data to include only the dates in the desired window
-  window_data <- weather.data[weather.data$date >= window_start & weather.data$date <= window_end, ]
+  # Filter weather.data to the sample's city and to the dates in the desired window
+  window_data <- weather.data[weather.data$city == sample_row$city[1] &
+                                weather.data$date >= window_start &
+                                weather.data$date <= window_end, ]
   
   # Calculate the statistic's value of the specified variable in this window (ignore NA values)
   cat("Processing Statistics", "\n")

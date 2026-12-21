@@ -68,6 +68,8 @@ ns = fs_folded.sample_sizes #gets sample sizes of dataset
 S = fs_folded.S()
 
 ####
+os.makedirs('null', exist_ok=True) # create output folder if needed
+
 #opening output file to give column names
 #opening output file to give column names
 PMmod=open('null/%s_output.null.txt' % Pair_name,'w')
@@ -151,7 +153,7 @@ def bottlegrowth(params, ns, pop_ids=None):
 func_moments=bottlegrowth
 
 upper_bound = [10, 10, 5]
-lower_bound = [1e-5, 1e-5, 1e-5, 0]
+lower_bound = [1e-5, 1e-5, 1e-5]
 
 
 for i in range(int(iterations)): #iterations is imported from sys. argument #1

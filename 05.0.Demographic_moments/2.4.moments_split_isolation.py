@@ -75,6 +75,8 @@ fs_folded = Spectrum.from_data_dict(
 ns = fs_folded.sample_sizes
 S = fs_folded.S()
 
+os.makedirs('split_nomig', exist_ok=True) # create output folder if needed
+
 ##########################################
 # Output file
 ##########################################

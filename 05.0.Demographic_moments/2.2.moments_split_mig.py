@@ -68,6 +68,8 @@ ns = fs_folded.sample_sizes #gets sample sizes of dataset
 S = fs_folded.S()
 
 ####
+os.makedirs('split_mig', exist_ok=True) # create output folder if needed
+
 #opening output file to give column names
 #opening output file to give column names
 PMmod=open('split_mig/%s_output.migsym.txt' % Pair_name,'w')

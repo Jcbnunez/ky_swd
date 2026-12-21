@@ -1,6 +1,9 @@
 #### Moments admixture with Nucella -- for trios
 # module load Rgeospatial
 library(genomalicious)
+library(data.table)
+library(dplyr)
+library(magrittr)
 library(SeqArray)
 library(foreach)
 library(sp)
@@ -14,8 +17,8 @@ pairsF=args[2]
 
 pairs = fread(pairsF)
 #1.Create output the directory
-system(paste("mkdir", "dadi_objects_duos", sep = " "))
-system(paste("mkdir", "L_meta_objects_duos", sep = " "))
+dir.create("dadi_objects_duos", showWarnings = FALSE)
+dir.create("L_meta_objects_duos", showWarnings = FALSE)
 
 #2. Load the pairs data
 SAMPLE_INPUT=c(pairs$pop1[i],pairs$pop2[i])
