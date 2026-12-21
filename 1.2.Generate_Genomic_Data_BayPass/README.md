@@ -7,61 +7,61 @@ This document summarizes result from the new analysis of 20 Pool-Seq samples of 
 
 As detailed in [Table 1](#tbl-detsample), KY samples consisted of individuals directly emerging from fruits collected in the wild (blackberry, raspberry or pokewee) except for one sample KY20 that consisted of fourth-generation descendants of individuals emerging from a Blackberry sample.
 
-|              | Id           | lat      |   long    |   continent   |   country   | city              | province          | Collection_date        | fruit_type                   | nFlies | nmales | fly_type | sampling_strategy | seq_platform  | Range        | SRA_Accession |                           reference                           |
-|:-------------|:-------------|:---------|:---------:|:-------------:|:-----------:|:------------------|:------------------|:-----------------------|:-----------------------------|:------:|:------:|:--------:|:------------------|:--------------|:-------------|:--------------|:-------------------------------------------------------------:|
-| BR-Pal       | BR-Pal       | -27.7200 | -52.1700  | South_America |   Brazil    | Porto Alegre      | Brazil            | 2014-07                | NA                           |   50   |   33   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260033   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| CN-Bei       | CN-Bei       | 40.0000  | 116.3500  |     Asia      |    China    | Beijing           | Beijing           | 2014-06                | NA                           |   50   |   11   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260017   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| CN-Lia       | CN-Lia       | 42.9600  | 125.0900  |     Asia      |    China    | Liaoyuan city     | Jilin             | 2014-08                | NA                           |   50   |   40   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260016   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| CN-Shi       | CN-Shi       | 23.7000  | 102.4800  |     Asia      |    China    | Shiping           | Yunnan            | 2014-06;08             | NA                           |   50   |   47   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260024   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| DE-Dos       | DE-Dos       | 49.4500  |  8.6600   |    Europe     |   Germany   | Dossenheim        | Baden-Wurttemberg | 2015-08                | NA                           |   50   |   42   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260021   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| ES-Bar       | ES-Bar       | 41.3600  |  1.9600   |    Europe     |    Spain    | Barcelona         | Catalonia         | 2014-07                | NA                           |   50   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260019   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| FR-Cor       | FR-Cor       | 42.3500  |  9.0000   |    Europe     |   France    | Lozzi             | Corsica           | 2016-08                | NA                           |   50   |   25   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260018   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| FR-Lez       | FR-Lez       | 43.7000  |  3.8300   |    Europe     |   France    | Montpellier       | Occitania         | 2014-07                | NA                           |  100   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260015   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| FR-Par       | FR-Par       | 48.8400  |  2.3600   |    Europe     |   France    | Paris             | Ile-de-France     | 2016-11                | NA                           |  100   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260014   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| FR-Run       | FR-Run       | -21.1500 |  55.6400  |    Africa     |   France    | La Réunion Island | Saint-Denis       | 2016-09                | NA                           |  100   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260013   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| IT-Tre       | IT-Tre       | 46.0400  |  11.1500  |    Europe     |    Italy    | Trento            | Trentino          | 2014-09                | NA                           |  100   |   60   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260034   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| JP-Kan       | JP-Kan       | 36.5000  | 136.6000  |     Asia      |    Japan    | Kanazawa          | Ishikawa          | 2019-10                | NA                           |  212   |  183   |   wild   | trap              | NS6000(PE150) | NAT          | SRR24598921   |             FENG *et al.* ([2024](#ref-Feng2024))             |
-| JP-Sap2      | JP-Sap2      | 43.1100  | 141.2400  |     Asia      |    Japan    | Sapporo           | NA                | 2019-08-XX             | NA                           |  151   |  127   |   wild   | trap              | NS6000(PE150) | NAT          | SRR24598920   |             FENG *et al.* ([2024](#ref-Feng2024))             |
-| JP-Sap       | JP-Sap       | 43.0500  | 141.3500  |     Asia      |    Japan    | Sapporo           | Hokkaido          | 2014-07;2016-09        | NA                           |   50   |   46   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260023   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| JP-Tok       | JP-Tok       | 35.6400  | 139.3700  |     Asia      |    Japan    | Tokyo             | Kanto             | 2016-06                | NA                           |   50   |   10   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260022   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| KY10         | KY10         | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2021-08-25             | Pokeweed                     |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY11         | KY11         | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2020-07-17             | Blackberry                   |   26   |   13   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY12         | KY12         | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2020-08-26             | Pokeweed                     |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY13         | KY13         | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2020-09-09             | Raspberry                    |   20   |   10   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY14         | KY14         | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2020-10-17             | Pokeweed/Raspberry           |   20   |   10   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY15         | KY15         | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2022-07-26             | Blackberry                   |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY16         | KY16         | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2022-09-06             | Pokeweed                     |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY17         | KY17         | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2022-10-16             | Pokeweed                     |   20   |   10   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY18         | KY18         | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2022-07-26             | Blackberry                   |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY19         | KY19         | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2022-09-09             | Raspberry                    |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY1          | KY1          | 37.5683  | -84.2867  | North_America |     USA     | Lexington         | Kentucky          | 2023-07-19             | Blackberry                   |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY20         | KY20         | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2023-07-21             | Blackberry                   |   40   |   20   |    F4    | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY2          | KY2          | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2023-08-21             | Raspberry                    |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY3          | KY3          | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2023-10-03             | Pokeweed/Raspberry           |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY4          | KY4          | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2023-07-21             | Blackberry                   |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY5          | KY5          | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2023-10-05             | Pokeweed                     |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY6          | KY6          | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2021-07-24             | Blackberry                   |   20   |   10   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY7          | KY7          | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2021-09-05             | Raspberry                    |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY8          | KY8          | 37.9731  | -84.5378  | North_America |     USA     | Lexington         | Kentucky          | 2021-11-05             | Pokeweed                     |   32   |   16   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| KY9          | KY9          | 37.5683  | -84.2867  | North_America |     USA     | Berea             | Kentucky          | 2021-07-14             | Blackberry                   |   22   |   11   |   wild   | Fruit sample      | G4            | Invasive_AME | TBD           |                              TBD                              |
-| Poo-AR-Gol   | AR-Gol       | -42.0200 | -71.5200  | South_America |  Argentina  | Golondrinas       | Chabut            | 2023-02                | NA                           |  100   |  100   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR29639537   |            CAMUS *et al.* ([2024](#ref-Camus2024))            |
-| Poo-CH-Del   | CH-Del       | 47.3700  |  7.3500   |    Europe     | Switzerland | Delemont          | Jura              | 2014-10                | NA                           |   58   |   30   |   wild   | trap              | NS6000(PE250) | Invasive_EUR | SRR26544765   |            CAMUS *et al.* ([2024](#ref-Camus2024))            |
-| Poo-DE-Jen   | DE-Jen       | 50.9300  |  11.5600  |    Europe     |   Germany   | Jena              | Thuringia         | 2016-09                | NA                           |  100   |   0    |   wild   | trap              | NS6000(PE250) | Invasive_EUR | SRR29639538   |            CAMUS *et al.* ([2024](#ref-Camus2024))            |
-| Poo-RS-Zaj   | RS-Zaj       | 44.4500  |  19.2500  |    Europe     |   Serbia    | Zaja ca           | Loznica           | 2020-09                | NA                           |  100   |  100   |   wild   | trap              | NS6000(PE250) | Invasive_EUR | SRR26544764   |            CAMUS *et al.* ([2024](#ref-Camus2024))            |
-| PT-CP21      | PT-CP21      | 41.0540  |  -8.2800  |    Europe     |  Portugal   | Castelo de Paiva  | NA                | 2021-09-XX             | NA                           |   80   |   40   |   wild   | trap              | NA            | Invasive_EUR | SRR28145941   |            SARIO *et al.* ([2024](#ref-Sario2024))            |
+|              | Id           | lat      |    long   |   continent   |   country   | city              | province          | Collection_date        | fruit_type                   | nFlies | nmales | fly_type | sampling_strategy | seq_platform  | Range        | SRA_Accession |                           reference                           |
+| :----------- | :----------- | :------- | :-------: | :-----------: | :---------: | :---------------- | :---------------- | :--------------------- | :--------------------------- | :----: | :----: | :------: | :---------------- | :------------ | :----------- | :------------ | :-----------------------------------------------------------: |
+| BR-Pal       | BR-Pal       | -27.7200 |  -52.1700 | South_America |    Brazil   | Porto Alegre      | Brazil            | 2014-07                | NA                           |   50   |   33   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260033   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| CN-Bei       | CN-Bei       | 40.0000  |  116.3500 |      Asia     |    China    | Beijing           | Beijing           | 2014-06                | NA                           |   50   |   11   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260017   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| CN-Lia       | CN-Lia       | 42.9600  |  125.0900 |      Asia     |    China    | Liaoyuan city     | Jilin             | 2014-08                | NA                           |   50   |   40   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260016   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| CN-Shi       | CN-Shi       | 23.7000  |  102.4800 |      Asia     |    China    | Shiping           | Yunnan            | 2014-06;08             | NA                           |   50   |   47   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260024   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| DE-Dos       | DE-Dos       | 49.4500  |   8.6600  |     Europe    |   Germany   | Dossenheim        | Baden-Wurttemberg | 2015-08                | NA                           |   50   |   42   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260021   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| ES-Bar       | ES-Bar       | 41.3600  |   1.9600  |     Europe    |    Spain    | Barcelona         | Catalonia         | 2014-07                | NA                           |   50   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260019   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| FR-Cor       | FR-Cor       | 42.3500  |   9.0000  |     Europe    |    France   | Lozzi             | Corsica           | 2016-08                | NA                           |   50   |   25   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260018   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| FR-Lez       | FR-Lez       | 43.7000  |   3.8300  |     Europe    |    France   | Montpellier       | Occitania         | 2014-07                | NA                           |  100   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260015   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| FR-Par       | FR-Par       | 48.8400  |   2.3600  |     Europe    |    France   | Paris             | Ile-de-France     | 2016-11                | NA                           |  100   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260014   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| FR-Run       | FR-Run       | -21.1500 |  55.6400  |     Africa    |    France   | La Réunion Island | Saint-Denis       | 2016-09                | NA                           |  100   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260013   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| IT-Tre       | IT-Tre       | 46.0400  |  11.1500  |     Europe    |    Italy    | Trento            | Trentino          | 2014-09                | NA                           |  100   |   60   |   wild   | trap              | HS2500(PE125) | Invasive_EUR | SRR10260034   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| JP-Kan       | JP-Kan       | 36.5000  |  136.6000 |      Asia     |    Japan    | Kanazawa          | Ishikawa          | 2019-10                | NA                           |  212   |  183   |   wild   | trap              | NS6000(PE150) | NAT          | SRR24598921   |             FENG *et al.* ([2024](#ref-Feng2024))             |
+| JP-Sap2      | JP-Sap2      | 43.1100  |  141.2400 |      Asia     |    Japan    | Sapporo           | NA                | 2019-08-XX             | NA                           |  151   |  127   |   wild   | trap              | NS6000(PE150) | NAT          | SRR24598920   |             FENG *et al.* ([2024](#ref-Feng2024))             |
+| JP-Sap       | JP-Sap       | 43.0500  |  141.3500 |      Asia     |    Japan    | Sapporo           | Hokkaido          | 2014-07;2016-09        | NA                           |   50   |   46   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260023   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| JP-Tok       | JP-Tok       | 35.6400  |  139.3700 |      Asia     |    Japan    | Tokyo             | Kanto             | 2016-06                | NA                           |   50   |   10   |   wild   | trap              | HS2500(PE125) | NAT          | SRR10260022   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| KY10         | KY10         | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2021-08-25             | Pokeweed                     |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160421   |                           This study                          |
+| KY11         | KY11         | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2020-07-17             | Blackberry                   |   26   |   13   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160410   |                           This study                          |
+| KY12         | KY12         | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2020-08-26             | Pokeweed                     |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160409   |                           This study                          |
+| KY13         | KY13         | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2020-09-09             | Raspberry                    |   20   |   10   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160408   |                           This study                          |
+| KY14         | KY14         | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2020-10-17             | Pokeweed/Raspberry           |   20   |   10   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160407   |                           This study                          |
+| KY15         | KY15         | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2022-07-26             | Blackberry                   |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160406   |                           This study                          |
+| KY16         | KY16         | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2022-09-06             | Pokeweed                     |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160405   |                           This study                          |
+| KY17         | KY17         | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2022-10-16             | Pokeweed                     |   20   |   10   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160404   |                           This study                          |
+| KY18         | KY18         | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2022-07-26             | Blackberry                   |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160403   |                           This study                          |
+| KY19         | KY19         | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2022-09-09             | Raspberry                    |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160420   |                           This study                          |
+| KY1          | KY1          | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2023-07-19             | Blackberry                   |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160422   |                           This study                          |
+| KY20         | KY20         | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2023-07-21             | Blackberry                   |   40   |   20   |    F4    | Fruit sample      | G4            | Invasive_AME | SRR37160418   |                           This study                          |
+| KY2          | KY2          | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2023-08-21             | Raspberry                    |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160419   |                           This study                          |
+| KY3          | KY3          | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2023-10-03             | Pokeweed/Raspberry           |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160417   |                           This study                          |
+| KY4          | KY4          | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2023-07-21             | Blackberry                   |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160416   |                           This study                          |
+| KY5          | KY5          | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2023-10-05             | Pokeweed                     |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160415   |                           This study                          |
+| KY6          | KY6          | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2021-07-24             | Blackberry                   |   20   |   10   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160414   |                           This study                          |
+| KY7          | KY7          | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2021-09-05             | Raspberry                    |   40   |   20   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160413   |                           This study                          |
+| KY8          | KY8          | 37.9731  |  -84.5378 | North_America |     USA     | Lexington         | Kentucky          | 2021-11-05             | Pokeweed                     |   32   |   16   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160412   |                           This study                          |
+| KY9          | KY9          | 37.5683  |  -84.2867 | North_America |     USA     | Berea             | Kentucky          | 2021-07-14             | Blackberry                   |   22   |   11   |   wild   | Fruit sample      | G4            | Invasive_AME | SRR37160411   |                           This study                          |
+| Poo-AR-Gol   | AR-Gol       | -42.0200 |  -71.5200 | South_America |  Argentina  | Golondrinas       | Chabut            | 2023-02                | NA                           |  100   |  100   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR29639537   |            CAMUS *et al.* ([2024](#ref-Camus2024))            |
+| Poo-CH-Del   | CH-Del       | 47.3700  |   7.3500  |     Europe    | Switzerland | Delemont          | Jura              | 2014-10                | NA                           |   58   |   30   |   wild   | trap              | NS6000(PE250) | Invasive_EUR | SRR26544765   |            CAMUS *et al.* ([2024](#ref-Camus2024))            |
+| Poo-DE-Jen   | DE-Jen       | 50.9300  |  11.5600  |     Europe    |   Germany   | Jena              | Thuringia         | 2016-09                | NA                           |  100   |   0    |   wild   | trap              | NS6000(PE250) | Invasive_EUR | SRR29639538   |            CAMUS *et al.* ([2024](#ref-Camus2024))            |
+| Poo-RS-Zaj   | RS-Zaj       | 44.4500  |  19.2500  |     Europe    |    Serbia   | Zaja ca           | Loznica           | 2020-09                | NA                           |  100   |  100   |   wild   | trap              | NS6000(PE250) | Invasive_EUR | SRR26544764   |            CAMUS *et al.* ([2024](#ref-Camus2024))            |
+| PT-CP21      | PT-CP21      | 41.0540  |  -8.2800  |     Europe    |   Portugal  | Castelo de Paiva  | NA                | 2021-09-XX             | NA                           |   80   |   40   |   wild   | trap              | NA            | Invasive_EUR | SRR28145941   |            SARIO *et al.* ([2024](#ref-Sario2024))            |
 | US-CAOx      | US-CAOx      | 34.1500  | -119.1300 | North_America |     USA     | Oxnard            | California        | 2018-11                | NA                           |  100   |   0    |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR24598919   |             FENG *et al.* ([2024](#ref-Feng2024))             |
 | US-Col       | US-Col       | 40.5700  | -105.0900 | North_America |     USA     | Fort Collins      | Colorado          | 2015-09                | NA                           |   50   |   26   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260032   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
 | US-Haw       | US-Haw       | 19.6700  | -155.4700 | North_America |     USA     | Hilo              | Hawaii            | 2016-06                | NA                           |   50   |   25   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260031   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| US-Nca       | US-Nca       | 35.7000  | -80.6200  | North_America |     USA     | Raleigh           | North Carolina    | 2016-10                | NA                           |  100   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260030   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| US-Nca       | US-Nca       | 35.7000  |  -80.6200 | North_America |     USA     | Raleigh           | North Carolina    | 2016-10                | NA                           |  100   |   50   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260030   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
 | US-Sdi       | US-Sdi       | 32.7200  | -117.1600 | North_America |     USA     | San Diego         | California        | 2014-05                | NA                           |   50   |   32   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260029   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
 | US-Sok       | US-Sok       | 45.2200  | -123.0700 | North_America |     USA     | Dayton            | Oregon            | 2014-10                | NA                           |   75   |   55   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260028   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| US-Vir17-VA1 | US-Vir17-VA1 | 37.9900  | -78.4700  | North_America |     USA     | Charlottesville   | Virginia          | 2017-07-20             | FieldCollected (Peach/Apple) |   36   |   11   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR14476475   |                              TBD                              |
-| US-Vir17-VA2 | US-Vir17-VA2 | 37.9900  | -78.4700  | North_America |     USA     | Charlottesville   | Virginia          | 2017-09-28             | FieldCollected (Peach/Apple) |   37   |   24   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR14476474   |                              TBD                              |
-| US-Vir18-VA3 | US-Vir18-VA3 | 37.9900  | -78.4700  | North_America |     USA     | Charlottesville   | Virginia          | 2018-07-19             | FieldCollected (Peach/Apple) |   32   |   16   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR14476473   |                              TBD                              |
-| US-Vir18-VA4 | US-Vir18-VA4 | 37.9900  | -78.4700  | North_America |     USA     | Charlottesville   | Virginia          | 2018-09-06             | FieldCollected (Peach/Apple) |   46   |   40   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR14476472   |                              TBD                              |
+| US-Vir17-VA1 | US-Vir17-VA1 | 37.9900  |  -78.4700 | North_America |     USA     | Charlottesville   | Virginia          | 2017-07-20             | FieldCollected (Peach/Apple) |   36   |   11   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR14476475   |                           This study                          |
+| US-Vir17-VA2 | US-Vir17-VA2 | 37.9900  |  -78.4700 | North_America |     USA     | Charlottesville   | Virginia          | 2017-09-28             | FieldCollected (Peach/Apple) |   37   |   24   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR14476474   |                           This study                          |
+| US-Vir18-VA3 | US-Vir18-VA3 | 37.9900  |  -78.4700 | North_America |     USA     | Charlottesville   | Virginia          | 2018-07-19             | FieldCollected (Peach/Apple) |   32   |   16   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR14476473   |                           This study                          |
+| US-Vir18-VA4 | US-Vir18-VA4 | 37.9900  |  -78.4700 | North_America |     USA     | Charlottesville   | Virginia          | 2018-09-06             | FieldCollected (Peach/Apple) |   46   |   40   |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR14476472   |                           This study                          |
 | US-Wat       | US-Wat       | 36.9000  | -121.7500 | North_America |     USA     | Watsonville       | California        | 2014-10                | NA                           |   50   |   46   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260026   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
-| US-Wis2      | US-Wis2      | 42.9100  | -89.4400  | North_America |     USA     | Oregon            | Wisconsin         | 2018-06-XX::2018-08-XX | NA                           |  109   |   0    |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR24598918   |             FENG *et al.* ([2024](#ref-Feng2024))             |
-| US-Wis       | US-Wis       | 42.9700  | -89.6900  | North_America |     USA     | Barneveld         | Wisconsin         | 2016-11                | NA                           |   75   |   30   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260025   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
+| US-Wis2      | US-Wis2      | 42.9100  |  -89.4400 | North_America |     USA     | Oregon            | Wisconsin         | 2018-06-XX::2018-08-XX | NA                           |  109   |   0    |   wild   | trap              | NS6000(PE150) | Invasive_AME | SRR24598918   |             FENG *et al.* ([2024](#ref-Feng2024))             |
+| US-Wis       | US-Wis       | 42.9700  |  -89.6900 | North_America |     USA     | Barneveld         | Wisconsin         | 2016-11                | NA                           |   75   |   30   |   wild   | trap              | HS2500(PE125) | Invasive_AME | SRR10260025   | OLAZCUAGA *et al.* ([2020](#ref-olazcuaga_whole-genome_2020)) |
 
 Table 1: Details on the Whole-Genome Sequence samples selected for the study.
 
@@ -673,7 +673,7 @@ With $\xi=2$, 65 significant windows are identified with the following character
 | 48  | chrX | 16565928 | 16566954 |  1026 |    31 |                 13.63407 | 16566063               | 4.22761739               |
 | 30  | chr3 | 63234526 | 63236612 |  2086 |    29 |                 13.12996 | 63234895               | 5.29028442               |
 
-### 3.2.4 GWAS
+### 3.2.4 pooled-pop-GWAS
 
 ```
    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
@@ -728,118 +728,6 @@ With $\xi=1$, 0 significant windows are identified with the following characteri
 | chr | beg | end | size | nsnps | Lindley score peak value | BF (dB) peak pos | BF (dB) peak value |
 |-----|-----|-----|------|-------|--------------------------|------------------|--------------------|
 
-#### 3.2.5.2 PrecMean1530 covariable
-
-```
-   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
--23.005 -11.625 -10.077  -9.609  -8.445  53.456 
-```
-
-```
-5561606  SNPs found in  5  different chromosomes
-1674226  SNPs retained mapping to 5  different chromosomes
-Mean Score value: -0.5680702 
-```
-
-![](figures/fig23.png)
-
-Figure 23: Whole-Genome scan for Association with PrecMean1530
-
-With $\xi=1$, no significant windows are identified
-
-## 3.3 *Hkd* data set
-
-``` r
-#autosomes
-hkd.om.A    = as.matrix(read.table(gzfile(paste0(wd,"/ana_baypass_new/A_hkd_new_mat_omega.out.gz"))))
-colnames(hkd.om.A)=rownames(hkd.om.A)=ky.hkd.sel
-hkd.pixtx.A = fread(paste0(wd,"/ana_baypass_new/A_hkd_new_summary_pi_xtx.out.gz"),data.table=F,h=T)
-hkd.beta.A  = fread(paste0(wd,"/ana_baypass_new/A_hkd_new_summary_betai_reg.out.gz"),data.table=F,h=T)
-#X
-hkd.om.X    = as.matrix(read.table(gzfile(paste0(wd,"/ana_baypass_new/X_hkd_new_mat_omega.out.gz"))))
-colnames(hkd.om.X)=rownames(hkd.om.X)=ky.hkd.sel
-hkd.pixtx.X = fread(paste0(wd,"/ana_baypass_new/X_hkd_new_summary_pi_xtx.out.gz"),data.table=F,h=T)
-hkd.beta.X  = fread(paste0(wd,"/ana_baypass_new/X_hkd_new_summary_betai_reg.out.gz"),data.table=F,h=T)
-```
-
-### 3.3.1 $\Omega$ matrices
-
-![](figures/fig24.png)
-
-Figure 24: Estimated Omega for Autosome and X
-
-![](figures/fig25.png)
-
-Figure 25: Estimated Omega for Autosome and X
-
-### 3.3.2 Differentiation scan
-
-```
-5561597  SNPs found in  5  different chromosomes
-WARNING: 15  values are Inf in the pvalue vector: there were set to the maximum finite value
-1676754  SNPs retained mapping to 5  different chromosomes
-Mean Score value: -1.482322 
-```
-
-![](figures/fig26.png)
-
-Figure 26: Whole-Genome scan for Adaptative differentiation on the CTmin dataset
-
-![](figures/fig27.png)
-
-Figure 27: Whole-Genome scan for Adaptative differentiation on the CTmin dataset
-
-With $\xi=2$, significant windows are identified with the following characteristics:
-
-    Distribution of WIndow Size in kb
-
-       Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-      0.093   0.372   0.699   4.924   1.287 500.312 
-
-    Distribution of WIndow number of SNPs
-
-       Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-       6.00   10.00   14.00   17.81   19.00  447.00 
-
-    Top ten windows
-
-|     | chr   |      beg |      end |   size | nsnps | Lindley score peak value | -log10(p-val) peak pos | -log10(p-val) peak value |
-|:----|:------|---------:|---------:|-------:|------:|-------------------------:|:-----------------------|:-------------------------|
-| 143 | chr3  | 53880372 | 54380684 | 500312 |   447 |                459.58289 | 53881590               | 15.65355977              |
-| 305 | chrX  | 26882923 | 26964284 |  81361 |   184 |                199.26060 | 26883643               | 11.85401247              |
-| 1   | chr2L | 25669892 | 26088810 | 418918 |   108 |                 89.48751 | 26015742               | 13.29183194              |
-| 306 | chrX  | 27373889 | 27482857 | 108968 |    59 |                 52.50411 | 27374125               | 10.64879144              |
-| 89  | chr2R |  1034583 |  1052752 |  18169 |    42 |                 48.56139 | 1034814                | 9.67169996               |
-| 144 | chr3  | 10664257 | 10721597 |  57340 |    82 |                 41.71015 | 10664262               | 11.09355745              |
-| 145 | chr3  | 86816956 | 86818319 |   1363 |    29 |                 40.96068 | 86816969               | 15.65355977              |
-| 146 | chr3  | 65201051 | 65206782 |   5731 |    36 |                 37.50870 | 65201243               | 8.70174407               |
-| 147 | chr3  |  2382640 |  2395104 |  12464 |    31 |                 36.19221 | 2383254                | 10.32820834              |
-| 148 | chr3  | 63473266 | 63475605 |   2339 |    54 |                 34.95429 | 63474080               | 9.3197791                |
-
-As expected similar windows than for *CTmin* data set show up (almost same sample and overall differentiation statistic).
-
-### 3.3.3 GWAS
-
-```
-   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
--22.840 -10.219  -8.761  -8.211  -7.100  50.612 
-```
-
-```
-5561597  SNPs found in  5  different chromosomes
-1676754  SNPs retained mapping to 5  different chromosomes
-Mean Score value: -0.5684352 
-```
-
-![](figures/fig28.png)
-
-Figure 28: Whole-Genome scan for Asoociation with Hkd
-
-Only one (spurious) significant window at $\xi=1$ (see BF peak value which is not conclusive):
-
-| chr   |     beg |     end | size | nsnps | Lindley score peak pos. | Lindley score peak value | BF (dB) peak pos | BF (dB) peak value |
-|:------|--------:|--------:|-----:|------:|------------------------:|-------------------------:|:-----------------|:-------------------|
-| chr2L | 6103225 | 6105644 | 2419 |    29 |                 6103449 |                 8.836231 | 6105644          | 3.51663963         |
 
 # 4 References
 
