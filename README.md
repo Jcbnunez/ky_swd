@@ -2,6 +2,52 @@
 
 This repository holds the code for the analyses of seasonal adaptation in Kentucky populations of the spotted-wing drosophila (*Drosophila suzukii*), sampled with Pool-Seq from 2020 to 2023, and of its links to cold tolerance, gene expression and the species' worldwide invasion. Each folder has its own README describing its scripts, inputs and outputs.
 
+```mermaid
+flowchart LR
+    raw[("Pool-Seq reads<br/>KY 2020–2023")]
+    pheno[("CTmin phenotypes")]
+    wx[("NASA POWER weather")]
+    rna[("RNA-seq<br/>LX28 cold exposure")]
+    camus[("Invasion scans<br/>Camus et al. 2024")]
+
+    subgraph GEN["Data generation"]
+        A["00 · Read prep &<br/>contamination check"] --> B["01.0 · Mapping"]
+        B --> C["01.1 · Mapping QC"]
+        B --> D["01.2 · SNPs, pooldata<br/>& BayPass"]
+    end
+
+    subgraph POP["Structure & demography"]
+        E["02 · PCA & maps"]
+        F["03 · FST & overwintering"]
+        G["05 · Demography (moments)"]
+        H["08 · FST simulations"]
+    end
+
+    subgraph PHE["Phenotype & environment"]
+        I["04 · Weather regressions"]
+        J["12 · Haldanes"]
+    end
+
+    subgraph ADA["Genomic adaptation"]
+        K["06 · BayPass scans<br/>(Fig. 3)"]
+        L["11 · Chromosome enrichment"]
+        M["07 · GOwinda"]
+        N["10 · RNA-seq & triple coloc"]
+    end
+
+    O["09 · Seasonality × invasion<br/>(Fig. 4)"]
+
+    raw --> A
+    D --> E & F & G & K
+    H -. "interprets" .-> F
+    pheno --> I & J & K
+    wx --> I
+    I -. "T32 covariate" .-> K
+    K --> L & M & N & O
+    rna --> N
+    camus --> O
+```
+
 ## Data Generation Pipeline
 
 0. [Read preparation and contamination check](https://github.com/Jcbnunez/ky_swd/tree/main/00.Prepare_data): merge sequencing runs, screen reads for contamination (CLARK) and trim (fastp)
