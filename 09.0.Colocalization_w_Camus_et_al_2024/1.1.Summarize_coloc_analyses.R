@@ -23,7 +23,9 @@ load("/netfiles/nunezlab/D_suzukii_resources/Datasets/KY_2020_2023_BAYPASS_MG/Fi
 #adapt_inva.final
 
 ####
+### one row per SNP for the Fisher tests (the saved table has one row per SNP x annotation)
 adapt_inva.final %<>%
+  distinct(SNP_id, .keep_all = TRUE) %>%
   filter(!is.na(KYseasonal_outlier)) %>%
   filter(!is.na(Europe_invasion_outlier)) %>%
   filter(!is.na(NAme_invasion_outlier)) 
