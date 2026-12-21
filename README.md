@@ -76,6 +76,33 @@ flowchart LR
 ### Adaptation and invasion
 14. [Seasonality–invasion co-localization](https://github.com/Jcbnunez/ky_swd/tree/main/09.0.Colocalization_w_Camus_et_al_2024): overlap of Kentucky seasonal and thermal signals with the worldwide invasion scans of Camus *et al.* 2024 (Figure 4)
 
+## Data
+### Raw sequencing data (NCBI SRA)
+| Data | Accession |
+|:--|:--|
+| Kentucky Pool-Seq (DNA) | [PRJNA1420419](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1420419) |
+| Kentucky RNA-seq (LX28 cold exposure) | [PRJNA1526022](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1526022) |
+| Virginia Pool-Seq (DNA) | [PRJNA728471](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA728471) |
+| Previously published worldwide samples | see Table S2 for the accession of each sample |
+
+### Processed datasets (Zenodo)
+The processed data objects are on Zenodo at [https://doi.org/10.5281/zenodo.18520895](https://doi.org/10.5281/zenodo.18520895) (1.9 GB in total). With them, most analyses can be rerun from the analysis folders without remapping reads or rerunning BayPass.
+
+| File | Size | Contents | Made in | Used in |
+|:--|:--|:--|:--|:--|
+| `DatasetS1.all.pooldata.new.rds` | 1.2 GB | `poolfstat` pooldata object with allele counts and read depths for all Pool-Seq samples | `01.2` | `02.0`, `03.0`, `05.0`, `06.0` |
+| `DatasetS2.C2_BFct_BFT_df.Invasion.allAnalyses.Rdata` | 394.5 MB | Per-SNP BayPass results (seasonal C2, Bayes factors for CT<sub>min</sub> and temperature) merged with the invasion scans of Camus *et al.* 2024 | `06.0`, `09.0` | `07.0`, `09.0`, `10.0`, `11.0` |
+| `DatasetS3.LindleyObject.c2.ls.xi2.Rdata` | 30.5 MB | Local-score (Lindley process, ξ = 2) results for the seasonal C2 scan, including the outlier windows | `06.0` | `09.0`, `10.0`, `11.0` |
+| `DatasetS4.RNA.DiffExp.LX28_full.Rdata` | 567.6 kB | DESeq2 differential expression results for LX28 cold exposure | `10.0` | `10.0` |
+| `Other1.annots.flt.Rdata` | 125.7 MB | Filtered SNP annotations (Ensembl VEP) | `01.2` | `06.0`, `09.0`, `10.0` |
+| `Other2.gtf_gowind.swd.gtf` | 69.1 MB | *D. suzukii* gene annotation (GTF) formatted for GOwinda | `07.0` | `07.0` |
+| `Other3.parsed_go_named.SWD.funcassione.txt` | 716.4 kB | Gene-to-GO-term table for *D. suzukii* used by GOwinda | `07.0` | `07.0` |
+
+### Small input files in this repository
+- `12.0.Haldane_Analysis/Mean_CT_SD_CT_haldane.txt`: CT<sub>min</sub> summary statistics per collection (the demo dataset)
+- `05.0.Demographic_moments/VA_KY_pairs.txt`: the Kentucky–Virginia sample pairs for the moments runs
+- Other metadata (sample tables, phenotype files) are described in each folder's README.
+
 ## Software
 
 ### R environment
@@ -210,7 +237,7 @@ Rscript 1.Run_haldane_analysis.R
 
 ## Instructions for use and reproduction
 - **Running the analyses on your data:** each folder has its own README describing what its scripts do, their inputs and outputs, the order in which to run them, and the paths to edit. Most scripts have hard-coded paths at the top; change these to your own data and output locations.
-- **Reproducing the results in the manuscript:** raw sequencing data are available from the NCBI Sequence Read Archive (BioProjects PRJNA1420419 and PRJNA1526022; previously published samples in Table S2), and supplementary datasets from Zenodo (https://doi.org/10.5281/zenodo.18520895). Run the folders in the order shown in the pipeline above: data generation (`00`–`01.2`), then the analysis folders. Figures and tables produced by each folder are named in its README.
+- **Reproducing the results in the manuscript:** there are two starting points (see [Data](#data)). To rerun everything, download the reads from the SRA and run the folders in pipeline order: data generation (`00`–`01.2`), then the analysis folders. To skip the cluster steps, download the processed objects from Zenodo and start from the analysis folders; most of these run on a desktop computer. Each folder's README names the figures and tables it makes.
 
 ## License
 This code is released under the MIT License (see [`LICENSE`](LICENSE)).
