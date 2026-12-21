@@ -1,40 +1,41 @@
 # Rate of phenotypic change in cold tolerance (haldanes)
 
-This analysis measures how fast mean cold tolerance (CT<sub>min</sub>) changes between consecutive collections at each Kentucky site, in haldanes (standard deviations per generation). It then compares the rate of change within a growing season with the rate across winters.
+This analysis measures how fast mean cold tolerance (CT<sub>min</sub>) changes between consecutive collections within a growing season at each Kentucky site, in haldanes (standard deviations per generation; Gingerich 1993). It also tests whether those changes exceed sampling error, and whether the results depend on the assumed number of generations per year.
 
 ## Files
 
 | File | Description |
 |:--|:--|
-| `Mean_CT_SD_CT_haldane.txt` | CT<sub>min</sub> summary for each sequenced pool: site (`Locality`: Berea or Lexington), mean and SD of CT<sub>min</sub>, pool ID (`Sequenced_pool`, e.g. KY4), collection date (m/d/yy) and number of flies phenotyped (`N`) |
-| `1.Run_haldane_analysis.R` | Sorts each site's samples by date and computes a haldane for every pair of consecutive samples: the difference in mean CT<sub>min</sub> divided by the pooled SD and by the number of generations between them. Each pair is labeled within a growing season (same year) or across growing seasons (different years). Prints the mean absolute haldane for each type and plots them. |
-| `haldane_15_vs_16.py` | Sensitivity check: repeats the calculation with 15 and with 16 generations per year and plots both side by side (`haldane_15_vs_16.png`/`.pdf`, with values in `haldanes_15_vs_16.txt`) |
+| `Mean_CT_SD_CT_haldane.txt` | CT<sub>min</sub> summary for each sequenced pool (Table S4): site (`Locality`: Berea or Lexington), mean and SD of CT<sub>min</sub>, pool ID (`Sequenced_pool`), collection date (m/d/yy) and number of flies phenotyped (`N`) |
+| `1.Run_haldane_analysis.R` | Computes haldanes for every pair of consecutive collections within the same growing season (11 intervals: 5 at Berea, 6 at Lexington), under 14, 15 and 16 generations per year, runs the two tests below, and plots the results |
+| `haldanes_within_14_15_16.txt` | Output: the haldane for every interval under each generation assumption |
+| `haldane_within_14_15_16.pdf` / `.png` | Output: the figure shown below |
 
-## Generation time
+## Method
 
-Generations are counted only during the breeding season, from 1 May to 31 December (245 days), at **16 generations per year**. No generations are counted over winter, so a pair of samples spanning a winter gets credit only for the breeding-season days between them.
+- **Haldane:** for each within-season interval, h = (mean<sub>2</sub> − mean<sub>1</sub>) / (pooled SD × number of generations).
+- **Generations:** counted only during the breeding season (1 May – 31 December, 245 days), assuming 14, 15 or 16 generations per year.
+- **Intervals used:** pairs of collections spanning a winter are excluded, because the number of generations over winter is unknown.
 
-## Output
+## Tests
 
-- `haldane_plot.pdf`: absolute haldanes for within- and across-season pairs (box plots with points)
-- Mean absolute haldane for each type, printed to the console
+1. **Rapid change:** are changes in CT<sub>min</sub> between consecutive collections larger than sampling error? Each interval is tested with Welch's t-test (from means, SDs and sample sizes), and the P-values are combined with Fisher's method. This test doesn't depend on generation time.
+2. **Generation time:** does the assumed number of generations change the distribution of |haldanes|? Kruskal–Wallis test across the three assumptions.
 
-## Sensitivity to the number of generations per year
+## Results
 
-Other analyses in this project assume 15 generations per year rather than 16. `haldane_15_vs_16.py` repeats the same calculation with both values.
+![Within-season haldanes under 14, 15 and 16 generations per year](haldane_within_14_15_16.png)
 
-![Haldanes with 15 vs 16 generations per year](haldane_15_vs_16.png)
+| Generations per year | Mean \|h\| | Median \|h\| |
+|:--:|:--:|:--:|
+| 14 | 0.26 | 0.23 |
+| 15 | 0.24 | 0.22 |
+| 16 | 0.23 | 0.20 |
 
-| | 15 gen/yr | 16 gen/yr |
-|:--|:--:|:--:|
-| Within a growing season (n = 11), mean \|haldane\| | 0.242 | 0.226 |
-| Across growing seasons (n = 6), mean \|haldane\| | 0.051 | 0.047 |
-
-**The results are unaffected by this choice.** The number of generations only rescales every haldane by the same factor (16/15 ≈ 1.067). The ordering of pairs, the shape of the distributions and the ratio between the two groups stay the same: within-season change is about 4.8× faster than across-season change either way. Rank-based tests also give the same result. Only the absolute values differ slightly.
+- **Rapid change:** CT<sub>min</sub> changed significantly in 7 of 11 intervals (Welch's t-test, P < 0.05). Combined, the changes far exceed sampling error (Fisher χ²<sub>22</sub> = 81.5, P = 9.2 × 10⁻⁹).
+- **Generation time:** assuming 14–16 generations per year changes haldanes by at most 14% and does not alter their distribution (Kruskal–Wallis P = 0.62). Note that the three sets are the same intervals rescaled by a constant, so this is a robustness check rather than a test of independent samples.
+- **Direction:** CT<sub>min</sub> increased in 6 intervals and decreased in 5, so consecutive within-season changes are large but not consistently in one direction. The seasonal trend in CT<sub>min</sub> is tested with linear mixed models on individual flies (see main text).
 
 ## Requirements
 
-- **Main analysis:** R packages `tidyverse`, `magrittr`, `data.table`, `lubridate` and `ggbeeswarm`.
-- **Sensitivity check:** Python with `pandas`, `numpy` and `matplotlib`.
-
-Run the scripts from this folder, so that they find `Mean_CT_SD_CT_haldane.txt`.
+R packages: `tidyverse`, `magrittr`, `data.table`, `lubridate` and `ggbeeswarm`. Run the script from this folder, so that it finds `Mean_CT_SD_CT_haldane.txt`.
