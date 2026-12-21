@@ -131,7 +131,7 @@ Table 2: Realized coverage of all the Whole-Genome Sequence samples. Mean cover
 
 Note that the number of males in the pool sample was (roughly) inferred from the ratio of autosomal and X coverages. As shown in [Figure 1](#fig-poolsizes), the declared number of males may be inaccurate for some samples (including KY ones) but this may not be that problematic.
 
-![](figures/fig01.png)
+![](figures/KY_analysis_github/fig01.png)
 
 Figure 1: Comparison of the ratio of coverages and haploid sample sizes of the 20 KY Pool-Seq and other worlwide *D. suzukii* samples.
 
@@ -173,7 +173,7 @@ As shown, no surprise, KY samples are closely reated to other North-Eastern Amer
  * * * * * * * * * * * * * * 
 ```
 
-![](figures/fig02.png)
+![](figures/KY_analysis_github/fig02.png)
 
 Figure 2: Random allele PCA of the 20 KY Pool-Seq and other worlwide *D. suzukii* samples.
 
@@ -188,7 +188,7 @@ Figure 2: Random allele PCA of the 20 KY Pool-Seq and other worlwide *D. suzuki
  * * * * * * * * * * * * * * 
 ```
 
-![](figures/fig03.png)
+![](figures/KY_analysis_github/fig03.png)
 
 Figure 3: Random allele PCA of the 20 KY Pool-Seq and other North and South American *D. suzukii* samples.
 
@@ -266,7 +266,7 @@ rm(auto.pooldata,auto.pooldata.am)
 
 #### 2.1.2.1 heterozygosities
 
-![](figures/fig04.png)
+![](figures/KY_analysis_github/fig04.png)
 
 Figure 4: Estimated within-population heterozygosities with their 95% confidence intervals for the 20 KY Pool-Seq and other American *D. suzukii* samples.
 
@@ -274,13 +274,13 @@ Heterozygosities were similar across samples except for KY17 and KY11 that displ
 
 #### 2.1.2.2 pairwise $F_{ST}$ and nucleotide divergence
 
-![](figures/fig05.png)
+![](figures/KY_analysis_github/fig05.png)
 
 Figure 5: Heatmaps of the matrices of estimated pairwise-population absolute divergence (left) and $F_{ST}$ (right) for the 20 KY Pool-Seq and other American *D. suzukii* samples.
 
 #### 2.1.2.3 $F_3$-based admixture test
 
-![](figures/fig06.png)
+![](figures/KY_analysis_github/fig06.png)
 
 Figure 6: Lowest estimated f3 statistics with their 95% confidence intervals for the 20 KY samples (taken as target) with all other possible source populations.
 
@@ -288,7 +288,7 @@ Some significant signal of admixture is detected in KY13 ancestry.
 
 #### 2.1.2.4 $F_{ST}$-scan (overlapping windows of 500 consecutive SNPs
 
-![](figures/fig07.png)
+![](figures/KY_analysis_github/fig07.png)
 
 Figure 7: Manhattan plot of the multi-locus FST computed over sliding-windows of 500 SNPs. The colors indicate alternate autosomes (2L, 2R, 3 and 4)
 
@@ -331,7 +331,7 @@ Average (min-max) Window Sizes 14.9 ( 4 - 640.5 ) kb
 0.0003380015 0.0003460644 0.0001200895 0.0001106889 0.0005814399 
 ```
 
-![](figures/fig08.png)
+![](figures/KY_analysis_github/fig08.png)
 
 Figure 8: Manhattan plot of the multi-locus $F_{SG}$ computed over sliding-windows of 500 SNPs across the KY populations (defining groups according to the locality). The colors indicate alternate autosomes (2L, 2R, 3 and 4)
 
@@ -352,7 +352,7 @@ As shown, no surprise also, KY samples are closely reated to other North-Eastern
  * * * * * * * * * * * * * * 
 ```
 
-![](figures/fig09.png)
+![](figures/KY_analysis_github/fig09.png)
 
 Figure 9: Random allele PCA of the 20 KY Pool-Seq and other worlwide *D. suzukii* samples for X chromosome.
 
@@ -367,7 +367,7 @@ Figure 9: Random allele PCA of the 20 KY Pool-Seq and other worlwide *D. suzuki
  * * * * * * * * * * * * * * 
 ```
 
-![](figures/fig10.png)
+![](figures/KY_analysis_github/fig10.png)
 
 Figure 10: Random allele PCA of the 20 KY Pool-Seq and other North and South American *D. suzukii* samples for the X chromosome.
 
@@ -445,7 +445,7 @@ rm(X.pooldata,X.pooldata.am)
 
 #### 2.2.2.1 heterozygosities
 
-![](figures/fig11.png)
+![](figures/KY_analysis_github/fig11.png)
 
 Figure 11: Estimated within-population heterozygosities with their 95% confidence intervals for the 20 KY Pool-Seq and other American *D. suzukii* samples for the X chromosome.
 
@@ -453,13 +453,13 @@ Heterozygosities were similar across samples except for KY17 and KY11 that displ
 
 #### 2.2.2.2 pairwise $F_{ST}$ and nucleotide divergence
 
-![](figures/fig12.png)
+![](figures/KY_analysis_github/fig12.png)
 
 Figure 12: Heatmaps of the matrices of estimated pairwise-population absolute divergence (left) and $F_{ST}$ (right) for the 20 KY Pool-Seq and other American *D. suzukii* samples for the X chromosome.
 
 #### 2.2.2.3 $F_{ST}$-scan (overlapping windows of 500 consecutive SNPs
 
-![](figures/fig13.png)
+![](figures/KY_analysis_github/fig13.png)
 
 Figure 13: Manhattan plot of the multi-locus FST computed over sliding-windows of 500 SNPs for the X chromosome.
 
@@ -502,7 +502,7 @@ Average (min-max) Window Sizes 19.1 ( 6.3 - 397.2 ) kb
 -0.0016014876 -0.0015907746  0.0002889523 -0.0021571210 -0.0010244281 
 ```
 
-![](figures/fig14.png)
+![](figures/KY_analysis_github/fig14.png)
 
 Figure 14: Manhattan plot of the multi-locus $F_{SG}$ computed over sliding-windows of 500 SNPs across the KY populations (defining groups according to the locality) for the X chromosome
 
@@ -579,11 +579,11 @@ i_baypass -pooldatafile X.ky.new.hkd.genobaypass -poolsizefile X.ky.new.hkd.pool
 
 ### 3.2.1 $\Omega$ matrices
 
-![](figures/fig15.png)
+![](figures/KY_analysis_github/fig15.png)
 
 Figure 15: Estimated Omega for Autosome and X
 
-![](figures/fig16.png)
+![](figures/KY_analysis_github/fig16.png)
 
 Figure 16: Estimated Omega for Autosome and X
 
@@ -595,11 +595,11 @@ Figure 16: Estimated Omega for Autosome and X
 Mean Score value: -1.47764 
 ```
 
-![](figures/fig17.png)
+![](figures/KY_analysis_github/fig17.png)
 
 Figure 17: Whole-Genome scan for Adaptive differentiation on the CTmin dataset
 
-![](figures/fig18.png)
+![](figures/KY_analysis_github/fig18.png)
 
 Figure 18: Whole-Genome scan for Adaptive differentiation on the CTmin dataset
 
@@ -638,11 +638,11 @@ With $\xi=2$, 358 significant windows are identified with the following characte
 Mean Score value: -1.532668 
 ```
 
-![](figures/fig19.png)
+![](figures/KY_analysis_github/fig19.png)
 
 Figure 19: Whole-Genome scan for the season contrast
 
-![](figures/fig20.png)
+![](figures/KY_analysis_github/fig20.png)
 
 Figure 20: Whole-Genome scan for the season contrast
 
@@ -686,7 +686,7 @@ With $\xi=2$, 65 significant windows are identified with the following character
 Mean Score value: -0.5666882 
 ```
 
-![](figures/fig21.png)
+![](figures/KY_analysis_github/fig21.png)
 
 Figure 21: Whole-Genome scan for Association with CTmin
 
@@ -707,7 +707,7 @@ No significant windows (even at $\xi=1$)
 Mean Score value: -0.5674109 
 ```
 
-![](figures/fig22.png)
+![](figures/KY_analysis_github/fig22.png)
 
 Figure 22: Whole-Genome scan for Association with PropT32_07
 
@@ -741,7 +741,7 @@ With $\xi=1$, 0 significant windows are identified with the following characteri
 Mean Score value: -0.5680702 
 ```
 
-![](figures/fig23.png)
+![](figures/KY_analysis_github/fig23.png)
 
 Figure 23: Whole-Genome scan for Association with PrecMean1530
 
@@ -764,11 +764,11 @@ hkd.beta.X  = fread(paste0(wd,"/ana_baypass_new/X_hkd_new_summary_betai_reg.out.
 
 ### 3.3.1 $\Omega$ matrices
 
-![](figures/fig24.png)
+![](figures/KY_analysis_github/fig24.png)
 
 Figure 24: Estimated Omega for Autosome and X
 
-![](figures/fig25.png)
+![](figures/KY_analysis_github/fig25.png)
 
 Figure 25: Estimated Omega for Autosome and X
 
@@ -781,11 +781,11 @@ WARNING: 15  values are Inf in the pvalue vector: there were set to the maximum 
 Mean Score value: -1.482322 
 ```
 
-![](figures/fig26.png)
+![](figures/KY_analysis_github/fig26.png)
 
 Figure 26: Whole-Genome scan for Adaptative differentiation on the CTmin dataset
 
-![](figures/fig27.png)
+![](figures/KY_analysis_github/fig27.png)
 
 Figure 27: Whole-Genome scan for Adaptative differentiation on the CTmin dataset
 
@@ -831,7 +831,7 @@ As expected similar windows than for *CTmin* data set show up (almost same sampl
 Mean Score value: -0.5684352 
 ```
 
-![](figures/fig28.png)
+![](figures/KY_analysis_github/fig28.png)
 
 Figure 28: Whole-Genome scan for Asoociation with Hkd
 
