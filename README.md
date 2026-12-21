@@ -165,7 +165,6 @@ conda activate ky_swd
 | Coverage | mosdepth | 0.3.6 | `01.2` |
 | Variant calling | FreeBayes | 1.3.10 | `01.2` |
 | VCF handling | BCFtools | 1.19 | `01.2` |
-| Variant annotation | SnpEff | 5.4 | `01.2` |
 | Motif comparison | Tomtom (MEME Suite) | 5.5.9 | `06.0` |
 | Genome scans | [BayPass](https://forgemia.inra.fr/mathieu.gautier/baypass_public) † | 3.0 (incl. `baypass_utils.R`) | `01.2`, `06.0`, `09.0`, `10.0`, `11.0` |
 | GO enrichment (SNPs) | [GOwinda](https://sourceforge.net/projects/gowinda/) † | 1.12 | `07.0` |
