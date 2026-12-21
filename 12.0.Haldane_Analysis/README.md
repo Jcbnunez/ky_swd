@@ -9,7 +9,7 @@ This analysis measures how fast mean cold tolerance (CT<sub>min</sub>) changes b
 | `Mean_CT_SD_CT_haldane.txt` | CT<sub>min</sub> summary for each sequenced pool (Table S4): site (`Locality`: Berea or Lexington), mean and SD of CT<sub>min</sub>, pool ID (`Sequenced_pool`), collection date (m/d/yy) and number of flies phenotyped (`N`) |
 | `1.Run_haldane_analysis.R` | Computes haldanes for every pair of consecutive collections within the same growing season (11 intervals: 5 at Berea, 6 at Lexington), under 14, 15 and 16 generations per year, runs the two tests below, and plots the results |
 | `haldanes_within_14_15_16.txt` | Output: the haldane for every interval under each generation assumption |
-| `haldane_within_14_15_16.pdf` / `.png` | Output: the figure shown below |
+| `haldane_within_14_15_16.pdf` / `.png` | Figure |
 
 ## Method
 
