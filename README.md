@@ -65,7 +65,7 @@ flowchart LR
 
 ### Phenotypes and environment
 8. [Weather and cold tolerance](https://github.com/Jcbnunez/ky_swd/tree/main/04.0.Weather_Regressions): NASA POWER weather before each collection, related to CT<sub>min</sub> with mixed models and permutations
-9. [Rate of phenotypic change](https://github.com/Jcbnunez/ky_swd/tree/main/12.0.Haldane_Analysis): CT<sub>min</sub> change in haldanes, within vs across growing seasons
+9. [Rate of phenotypic change](https://github.com/Jcbnunez/ky_swd/tree/main/12.0.Haldane_Analysis): within-season CT<sub>min</sub> change in haldanes under 14–16 generations per year (also the demo dataset; see below)
 
 ### Genomic signals of adaptation
 10. [Seasonal and thermal genome scans](https://github.com/Jcbnunez/ky_swd/tree/main/06.0.BayPass_analyses): BayPass C2, XtX and environment/trait Bayes factors; seasonal outlier windows; allele-frequency trajectories (Figure 3)
@@ -79,7 +79,7 @@ flowchart LR
 ## Software
 
 ### R environment
-All R analyses use **R 4.5.x** with **Bioconductor 3.22**. To install every R package used in this repository and record their versions, run this from the repository root:
+All R analyses use **R 4.5.1** with **Bioconductor 3.22**. To install every R package used in this repository and record their versions, run this from the repository root:
 
 ```bash
 Rscript install_R_packages.R
@@ -92,7 +92,7 @@ This writes `R_package_versions.txt`. The full script ([`install_R_packages.R`](
 
 ```r
 ### ky_swd: install and record the R environment
-### Tested target: R 4.5.x with Bioconductor 3.22
+### Tested target: R 4.5.1 with Bioconductor 3.22
 
 ## ---- packages used across the repository ----
 cran_pkgs <- c(
@@ -165,6 +165,8 @@ conda activate ky_swd
 | Coverage | mosdepth | 0.3.6 | `01.2` |
 | Variant calling | FreeBayes | 1.3.10 | `01.2` |
 | VCF handling | BCFtools | 1.19 | `01.2` |
+| Variant annotation | SnpEff | 5.4 | `01.2` |
+| Variant annotation | Ensembl VEP | 116 | `01.2` |
 | Motif comparison | Tomtom (MEME Suite) | 5.5.9 | `06.0` |
 | Genome scans | [BayPass](https://forgemia.inra.fr/mathieu.gautier/baypass_public) † | 3.0 (incl. `baypass_utils.R`) | `01.2`, `06.0`, `09.0`, `10.0`, `11.0` |
 | GO enrichment (SNPs) | [GOwinda](https://sourceforge.net/projects/gowinda/) † | 1.12 | `07.0` |
@@ -178,6 +180,40 @@ conda activate ky_swd
 | Gene counts | featureCounts (Subread) | 2.0.8 | `10.0` |
 
 † Not available through conda; install from the linked site.
+
+## System requirements
+- **Operating systems:** tested on Linux (University of Vermont VACC high-performance computing cluster) and macOS.
+- **Software:** R 4.5.1 with Bioconductor 3.22, plus the command-line and Python tools listed above, with the versions used in this study. A complete list of R package versions is written by `install_R_packages.R` (`R_package_versions.txt`).
+- **Hardware:** read processing, mapping, variant calling, BayPass, demographic inference and RNA-seq mapping (folders `00`, `01.0`–`01.2`, `05.0`, `06.0` and `10.0`) were run on a Linux high-performance computing cluster with the SLURM scheduler; these steps need substantial memory (up to 80 GB per job) and storage for raw sequencing data. All other analyses, including the demo, run on a standard desktop or laptop computer; no non-standard hardware is required for them.
+
+## Installation
+1. Clone the repository: `git clone https://github.com/Jcbnunez/ky_swd.git`
+2. Install the R packages: `Rscript install_R_packages.R`
+3. Install the command-line and Python tools: `conda env create -f environment.yml`. CLARK, BayPass and GOwinda are installed separately from the linked sites.
+
+**Typical install time** on a standard desktop computer: about 20–30 minutes for the R packages and 10–20 minutes for the conda environment.
+
+## Demo
+The haldane analysis (`12.0.Haldane_Analysis`) runs on a small dataset included in the repository (`Mean_CT_SD_CT_haldane.txt`; CT<sub>min</sub> means, SDs and sample sizes for 19 Kentucky collections) and needs only R:
+
+```bash
+cd 12.0.Haldane_Analysis
+Rscript 1.Run_haldane_analysis.R
+```
+
+**Expected output:**
+- `haldanes_within_14_15_16.txt`: haldanes for the 11 within-season intervals, under 14, 15 and 16 generations per year
+- `haldane_within_14_15_16.pdf`: the figure (Fig. S3)
+- Printed to the console: mean |h| of 0.26, 0.24 and 0.23 (14, 15 and 16 generations per year); Fisher's combined test of change versus sampling error, χ²<sub>22</sub> = 81.5, P = 9.2 × 10⁻⁹; Kruskal–Wallis test of generation-time assumption, P = 0.62
+
+**Expected run time:** under 1 minute on a standard desktop computer.
+
+## Instructions for use and reproduction
+- **Running the analyses on your data:** each folder has its own README describing what its scripts do, their inputs and outputs, the order in which to run them, and the paths to edit. Most scripts have hard-coded paths at the top; change these to your own data and output locations.
+- **Reproducing the results in the manuscript:** raw sequencing data are available from the NCBI Sequence Read Archive (BioProjects PRJNA1420419 and PRJNA1526022; previously published samples in Table S2), and supplementary datasets from Zenodo (https://doi.org/10.5281/zenodo.18520895). Run the folders in the order shown in the pipeline above: data generation (`00`–`01.2`), then the analysis folders. Figures and tables produced by each folder are named in its README.
+
+## License
+This code is released under the MIT License (see [`LICENSE`](LICENSE)).
 
 ## Notes
 - **Running the scripts:** most of them were written for the UVM VACC cluster (SLURM), and paths are hard-coded at the top of each one. Edit them to match your system.
