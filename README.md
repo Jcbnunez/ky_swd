@@ -1,4 +1,4 @@
-# CODE REPO: Adaptive tracking contributes to the invasion success of a global pest insect
+# Code Repository: Adaptive tracking contributes to the invasion success of a global pest insect
 
 This repository holds the code for the analyses of seasonal adaptation in Kentucky populations of the spotted-wing drosophila (*Drosophila suzukii*), sampled with Pool-Seq from 2020 to 2023, and of its links to cold tolerance, gene expression and the species' worldwide invasion. Each folder has its own README describing its scripts, inputs and outputs.
 
@@ -224,7 +224,7 @@ conda activate ky_swd
 ## System requirements
 - **Operating systems:** tested on Linux (University of Vermont VACC high-performance computing cluster) and macOS.
 - **Software:** R 4.5.1 with Bioconductor 3.22, plus the command-line and Python tools listed above, with the versions used in this study. A complete list of R package versions is written by `install_R_packages.R` (`R_package_versions.txt`).
-- **Hardware:** read processing, mapping, variant calling, BayPass, demographic inference and RNA-seq mapping (folders `00`, `01.0`–`01.2`, `05.0`, `06.0` and `10.0`) were run on a Linux high-performance computing cluster with the SLURM scheduler; these steps need substantial memory (up to 80 GB per job) and storage for raw sequencing data. All other analyses run on a standard desktop or laptop computer; no non-standard hardware is required for them.
+- **Hardware:** read processing, mapping, variant calling, BayPass, demographic inference and RNA-seq mapping (folders `00`, `01.0`–`01.2`, `05.0`, `06.0` and `10.0`) were run on a Linux high-performance computing cluster with the SLURM scheduler; these steps need substantial memory and storage for raw sequencing data. All other analyses run on a standard desktop or laptop computer; no non-standard hardware is required for them.
 
 ## Installation
 1. Clone the repository: `git clone https://github.com/Jcbnunez/ky_swd.git`
