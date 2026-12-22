@@ -5,7 +5,7 @@ This repository holds the code for the analyses of seasonal adaptation in Kentuc
 ```mermaid
 flowchart LR
     raw[("Pool-Seq reads<br/>KY 2020–2023")]
-    pheno[("CTmin phenotypes")]
+    pheno[("CTmin phenotypes<br/>Dataset S2")]
     wx[("NASA POWER weather")]
     rna[("RNA-seq<br/>LX28 cold exposure")]
     camus[("Invasion scans<br/>Camus et al. 2024")]
@@ -46,7 +46,19 @@ flowchart LR
     K --> L & M & N & O
     rna --> N
     camus --> O
+
+    subgraph ZEN["Zenodo datasets"]
+        S1[/"S1 · Pool-Seq data object"/]
+        S3[/"S3 · BayPass results"/]
+        S4[/"S4 · Lindley windows"/]
+        S5[/"S5 · RNA-seq results"/]
+    end
+    D -.-> S1
+    K -.-> S3 & S4
+    N -.-> S5
 ```
+
+Solid arrows show the flow of data between analyses; dotted arrows show which processed datasets are deposited on Zenodo (see [Data](#data)).
 
 ## Data Generation Pipeline
 
@@ -86,17 +98,18 @@ flowchart LR
 | Previously published worldwide samples | see Table S2 for the accession of each sample |
 
 ### Processed datasets (Zenodo)
-The processed data objects are on Zenodo at [https://doi.org/10.5281/zenodo.18520895](https://doi.org/10.5281/zenodo.18520895) (1.9 GB in total). With them, most analyses can be rerun from the analysis folders without remapping reads or rerunning BayPass.
+The processed datasets are on Zenodo at [https://doi.org/10.5281/zenodo.18520895](https://doi.org/10.5281/zenodo.18520895). This DOI always resolves to the latest version of the record; earlier versions remain available from the same page. Dataset numbers match those cited in the manuscript. With these files, most analyses can be rerun from the analysis folders without remapping reads or rerunning BayPass.
 
 | File | Size | Contents | Made in | Used in |
 |:--|:--|:--|:--|:--|
-| `DatasetS1.all.pooldata.new.rds` | 1.2 GB | `poolfstat` pooldata object with allele counts and read depths for all Pool-Seq samples | `01.2` | `02.0`, `03.0`, `05.0`, `06.0` |
-| `DatasetS2.C2_BFct_BFT_df.Invasion.allAnalyses.Rdata` | 394.5 MB | Per-SNP BayPass results (seasonal C2, Bayes factors for CT<sub>min</sub> and temperature) merged with the invasion scans of Camus *et al.* 2024 | `06.0`, `09.0` | `07.0`, `09.0`, `10.0`, `11.0` |
-| `DatasetS3.LindleyObject.c2.ls.xi2.Rdata` | 30.5 MB | Local-score (Lindley process, ξ = 2) results for the seasonal C2 scan, including the outlier windows | `06.0` | `09.0`, `10.0`, `11.0` |
-| `DatasetS4.RNA.DiffExp.LX28_full.Rdata` | 567.6 kB | DESeq2 differential expression results for LX28 cold exposure | `10.0` | `10.0` |
-| `Other1.annots.flt.Rdata` | 125.7 MB | Filtered SNP annotations (Ensembl VEP) | `01.2` | `06.0`, `09.0`, `10.0` |
+| `DatasetS1.all.pooldata.new.rds` | 1.23 GB | `poolfstat` pooldata object with allele counts and read depths for all 53 Pool-Seq samples | `01.2` | `02.0`, `03.0`, `05.0`, `06.0` |
+| `DatasetS2.CT_min_phenotype_dataset.csv` | 156 kB | CT<sub>min</sub> measurements for the Kentucky collections (P and F4 generations) | field and lab data | `04.0`, `06.0`, `12.0` |
+| `DatasetS3.C2_BFct_BFT_df.Invasion_outliers.allAnalyses.Rdata` | 394 MB | Per-SNP BayPass results (seasonal C2, Bayes factors for CT<sub>min</sub> and temperature), merged with the invasion-associated SNPs | `06.0`, `09.0` | `07.0`, `09.0`, `10.0`, `11.0` |
+| `DatasetS4.LindleyObject.c2.ls.xi2.Rdata` | 30.5 MB | Local-score (Lindley process, ξ = 2) results for the seasonal C2 scan, including the significant windows | `06.0` | `09.0`, `10.0`, `11.0` |
+| `DatasetS5.RNA.DiffExp.LX28_full.Rdata` | 568 kB | DESeq2 differential expression results for the LX28 cold-exposure experiment | `10.0` | `10.0` |
+| `Other1.annots.flt.Rdata` | 126 MB | Filtered SNP annotations (Ensembl VEP) | `01.2` | `06.0`, `09.0`, `10.0` |
 | `Other2.gtf_gowind.swd.gtf` | 69.1 MB | *D. suzukii* gene annotation (GTF) formatted for GOwinda | `07.0` | `07.0` |
-| `Other3.parsed_go_named.SWD.funcassione.txt` | 716.4 kB | Gene-to-GO-term table for *D. suzukii* used by GOwinda | `07.0` | `07.0` |
+| `Other3.parsed_go_named.SWD.funcassione.txt` | 716 kB | Gene-to-GO-term table for *D. suzukii* used by GOwinda | `07.0` | `07.0` |
 
 ### Small input files in this repository
 - `12.0.Haldane_Analysis/Mean_CT_SD_CT_haldane.txt`: CT<sub>min</sub> summary statistics per collection
