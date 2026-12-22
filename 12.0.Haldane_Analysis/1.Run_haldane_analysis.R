@@ -1,7 +1,7 @@
 #### Haldane analysis: rate of within-season change in CTmin
 ### - Haldanes between consecutive collections within the same growing season
 ###   (across-season intervals are excluded: generations over winter are unknown)
-### - Sensitivity to the assumed number of generations per year (14, 15, 16)
+### - Sensitivity to the assumed number of generations per year (10, 14, 15, 16)
 ### - Test 1 (rapid change): are changes between consecutive collections larger
 ###   than sampling error? Welch's t-tests combined with Fisher's method
 ### - Test 2 (generation time): does the assumption change the distribution of
@@ -52,9 +52,9 @@ pheno %>%
 nrow(intervals)   # 11 within-season intervals
 
 # ---------------------------
-# 2. Haldanes under 14, 15 and 16 generations per year
+# 2. Haldanes under 10, 14, 15 and 16 generations per year
 # ---------------------------
-gens_per_year <- c(14, 15, 16)
+gens_per_year <- c(10, 14, 15, 16)
 
 intervals %>%
   crossing(gpy = gens_per_year) %>%
@@ -66,7 +66,7 @@ intervals %>%
 
 haldanes %>%
   dplyr::select(Locality, interval, yr, days_apart, gpy, generations, haldane) %>%
-  write.table(file = "haldanes_within_14_15_16.txt",
+  write.table(file = "haldanes_within_10_14_15_16.txt",
               quote = FALSE, sep = "\t", row.names = FALSE)
 
 haldanes %>%
@@ -116,18 +116,20 @@ haldanes %>%
   geom_text(data = means, aes(x = factor(gpy), y = m,
                               label = paste0("mean ", sprintf("%.2f", m))),
             nudge_x = 0.38, size = 3) +
-  annotate("text", x = 0.5, y = 0.55, hjust = 0, vjust = 1, size = 2.8,
-           label = paste0("Change > sampling error: Fisher chi2(", fisher_df, ") = ",
-                          sprintf("%.1f", fisher_chi2), ", P = ",
-                          format(fisher_p, digits = 2),
-                          "\nEffect of generation time: Kruskal-Wallis P = ",
-                          sprintf("%.2f", kw$p.value))) +
-  ylim(0, 0.56) +
+  #annotate("text", x = 0.5, y = 0.8, hjust = 0, vjust = 1, size = 2.8,
+  #         label = paste0("Change > sampling error: Fisher chi2(", fisher_df, ") = ",
+  #                        sprintf("%.1f", fisher_chi2), ", P = ",
+  #                        format(fisher_p, digits = 2),
+  #                        "\nEffect of generation time: Kruskal-Wallis P = ",
+  #                        sprintf("%.2f", kw$p.value))) +
+  ylim(0, 0.8) +
+  scale_x_discrete(expand = expansion(add = c(0.6, 0.9))) +
   labs(x = "Generations per year (May-December)",
-       y = "|haldane| (SD per generation)",
+       y = "|h| (SD per generation)",
        title = paste0("Within-season rates of CTmin change (n = ",
                       nrow(intervals), " intervals)")) +
-  theme_classic() -> haldane_within_14_15_16
+  theme_classic() -> haldane_within_10_14_15_16
 
-ggsave(haldane_within_14_15_16, file = "haldane_within_14_15_16.pdf",
-       h = 4.2, w = 5)
+haldane_within_10_14_15_16
+#ggsave(haldane_within_10_14_15_16, file = "haldane_within_10_14_15_16.pdf",
+       #h = 4.2, w = 5.8)
